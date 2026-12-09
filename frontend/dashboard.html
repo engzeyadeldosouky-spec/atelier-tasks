@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Tasks — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318232d'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23c5a46d' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="app-body">
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-mark brand-mark--sidebar">
+        <span class="brand-mark__monogram">AT</span>
+        <span class="brand-mark__name">Atelier&nbsp;Tasks</span>
+      </div>
+
+      <nav class="nav" aria-label="Task views">
+        <p class="nav__label">The ledger</p>
+        <button class="nav__item is-active" data-view="all" type="button">
+          <span>All tasks</span><span class="nav__count" data-count="total">0</span>
+        </button>
+        <button class="nav__item" data-view="pending" type="button">
+          <span>Pending</span><span class="nav__count" data-count="pending">0</span>
+        </button>
+        <button class="nav__item" data-view="in_progress" type="button">
+          <span>In progress</span><span class="nav__count" data-count="in_progress">0</span>
+        </button>
+        <button class="nav__item" data-view="completed" type="button">
+          <span>Completed</span><span class="nav__count" data-count="completed">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__rule"></div>
+
+      <div class="sidebar__note">
+        <p class="nav__label">Today</p>
+        <p class="sidebar__note-value"><span id="sidebar-date">—</span></p>
+        <p class="sidebar__note-sub" id="sidebar-summary">No tasks yet</p>
+      </div>
+
+      <div class="sidebar__foot">
+        <div class="user">
+          <span class="user__avatar" id="user-avatar">—</span>
+          <span class="user__meta">
+            <span class="user__name" id="user-name">—</span>
+            <span class="user__email" id="user-email">—</span>
+          </span>
+        </div>
+        <button class="btn btn--ghost btn--small" id="logout-btn" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-label">—</p>
+          <h1 class="topbar__title">Task board</h1>
+          <p class="topbar__sub" id="greeting">Everything you are carrying, in one place.</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="btn btn--primary" id="new-task-btn" type="button">
+            <span class="btn__plus">+</span> New task
+          </button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Task statistics">
+        <article class="stat">
+          <p class="stat__label">Total</p>
+          <p class="stat__value" data-stat="total">0</p>
+          <p class="stat__meta">Commitments on the ledger</p>
+        </article>
+        <article class="stat">
+          <p class="stat__label">In progress</p>
+          <p class="stat__value" data-stat="in_progress">0</p>
+          <p class="stat__meta"><span data-stat="pending">0</span> still pending</p>
+        </article>
+        <article class="stat">
+          <p class="stat__label">Completed</p>
+          <p class="stat__value" data-stat="completed">0</p>
+          <p class="stat__meta"><span data-stat="completion_rate">0</span>% of the ledger</p>
+        </article>
+        <article class="stat stat--alert">
+          <p class="stat__label">Overdue</p>
+          <p class="stat__value" data-stat="overdue">0</p>
+          <p class="stat__meta"><span data-stat="due_today">0</span> due today</p>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Search and filters">
+        <div class="search">
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+          <input class="search__input" id="search-input" type="search" placeholder="Search titles and notes" autocomplete="off" aria-label="Search tasks" />
+        </div>
+
+        <div class="filters">
+          <label class="select">
+            <span class="select__label">Priority</span>
+            <select id="priority-filter" aria-label="Filter by priority">
+              <option value="">All</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+
+          <label class="select">
+            <span class="select__label">Sort</span>
+            <select id="sort-select" aria-label="Sort tasks">
+              <option value="created_desc">Newest first</option>
+              <option value="due_date">Due date</option>
+              <option value="priority">Priority</option>
+              <option value="title">Title A–Z</option>
+              <option value="created_asc">Oldest first</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="board" aria-label="Tasks">
+        <div class="board__head">
+          <span class="board__head-check" aria-hidden="true"></span>
+          <span>Task</span>
+          <span>Priority</span>
+          <span>Status</span>
+          <span>Due</span>
+          <span class="board__head-actions">Actions</span>
+        </div>
+
+        <div class="board__body" id="task-list"></div>
+
+        <div class="empty" id="empty-state" hidden>
+          <p class="empty__mark">✦</p>
+          <h2 class="empty__title">Nothing here yet</h2>
+          <p class="empty__text" id="empty-text">Add your first task to begin the ledger.</p>
+          <button class="btn btn--primary" id="empty-cta" type="button">Create a task</button>
+        </div>
+
+        <p class="board__count" id="board-count">—</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="task-modal" hidden>
+    <div class="modal__scrim" data-close-modal></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal__head">
+        <div>
+          <p class="eyebrow" id="modal-eyebrow">New entry</p>
+          <h2 class="modal__title" id="modal-title">Add a task</h2>
+        </div>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close">×</button>
+      </header>
+
+      <form class="form form--modal" id="task-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="task-title">Title</label>
+          <input class="field__input" id="task-title" name="title" type="text" maxlength="120" placeholder="What needs doing?" required />
+          <p class="field__error" data-error-for="task-title"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="task-description">Notes <span class="field__optional">optional</span></label>
+          <textarea class="field__input field__input--area" id="task-description" name="description" rows="3" maxlength="2000" placeholder="Context, links, the detail future-you will want."></textarea>
+          <p class="field__error" data-error-for="task-description"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="task-priority">Priority</label>
+            <select class="field__input" id="task-priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="critical">Critical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="task-status">Status</label>
+            <select class="field__input" id="task-status" name="status">
+              <option value="pending" selected>Pending</option>
+              <option value="in_progress">In progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="task-due">Due date</label>
+            <input class="field__input" id="task-due" name="due_date" type="date" />
+          </div>
+        </div>
+
+        <p class="form__error" id="task-error" role="alert" hidden></p>
+
+        <footer class="modal__foot">
+          <button class="btn btn--ghost" type="button" data-close-modal>Cancel</button>
+          <button class="btn btn--primary" type="submit" id="task-submit">Save task</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal modal--confirm" id="confirm-modal" hidden>
+    <div class="modal__scrim" data-close-confirm></div>
+    <div class="modal__card modal__card--small" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 class="modal__title" id="confirm-title">Delete this task?</h2>
+      <p class="modal__text" id="confirm-text">This cannot be undone.</p>
+      <footer class="modal__foot">
+        <button class="btn btn--ghost" type="button" data-close-confirm>Keep it</button>
+        <button class="btn btn--danger" type="button" id="confirm-delete">Delete</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/dashboard.js"></script>
+</body>
+</html>

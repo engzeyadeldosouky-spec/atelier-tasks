@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Tasks — Sign in</title>
+  <meta name="description" content="Atelier Tasks: a quiet, considered place for the work that matters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2318232d'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23c5a46d' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body class="auth-body">
+  <main class="auth">
+    <section class="auth__brand" aria-hidden="false">
+      <div class="brand-mark">
+        <span class="brand-mark__monogram">AT</span>
+        <span class="brand-mark__name">Atelier&nbsp;Tasks</span>
+      </div>
+
+      <div class="auth__statement">
+        <p class="eyebrow eyebrow--light">Est. 2026 · Private workspace</p>
+        <h1 class="auth__headline">The quiet discipline<br />of work well kept.</h1>
+        <p class="auth__sub">A single ledger for every commitment — priorities set with intention, progress recorded without noise.</p>
+      </div>
+
+      <div class="auth__features">
+        <div class="auth__feature">
+          <span class="auth__feature-num">01</span>
+          <span>Priorities that hold their rank</span>
+        </div>
+        <div class="auth__feature">
+          <span class="auth__feature-num">02</span>
+          <span>Progress measured, not guessed</span>
+        </div>
+        <div class="auth__feature">
+          <span class="auth__feature-num">03</span>
+          <span>Your ledger, and no one else's</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth__panel">
+      <div class="auth__form-wrap">
+        <p class="eyebrow">Members' entrance</p>
+        <h2 class="auth__title" id="form-title">Welcome back</h2>
+        <p class="auth__lede" id="form-lede">Sign in to return to your task ledger.</p>
+
+        <div class="tabs" role="tablist" aria-label="Authentication mode">
+          <button class="tabs__btn is-active" id="tab-login" role="tab" aria-selected="true" aria-controls="panel-login" type="button">Sign in</button>
+          <button class="tabs__btn" id="tab-register" role="tab" aria-selected="false" aria-controls="panel-register" type="button">Create account</button>
+        </div>
+
+        <form class="form" id="form-login" novalidate>
+          <div class="field">
+            <label class="field__label" for="login-email">Email</label>
+            <input class="field__input" id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <p class="field__error" data-error-for="login-email"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="login-password">Password</label>
+            <input class="field__input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
+            <p class="field__error" data-error-for="login-password"></p>
+          </div>
+          <p class="form__error" id="login-error" role="alert" hidden></p>
+          <button class="btn btn--primary btn--block" type="submit" id="login-submit">
+            <span>Enter the ledger</span>
+          </button>
+        </form>
+
+        <form class="form" id="form-register" novalidate hidden>
+          <div class="field">
+            <label class="field__label" for="register-name">Full name</label>
+            <input class="field__input" id="register-name" name="name" type="text" autocomplete="name" placeholder="Amelia Hart" required />
+            <p class="field__error" data-error-for="register-name"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="register-email">Email</label>
+            <input class="field__input" id="register-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <p class="field__error" data-error-for="register-email"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="register-password">Password</label>
+            <input class="field__input" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters, with a number" required />
+            <p class="field__hint">Eight characters or more, including one letter and one number.</p>
+            <p class="field__error" data-error-for="register-password"></p>
+          </div>
+          <p class="form__error" id="register-error" role="alert" hidden></p>
+          <button class="btn btn--primary btn--block" type="submit" id="register-submit">
+            <span>Open my ledger</span>
+          </button>
+        </form>
+
+        <p class="auth__foot">Sessions are signed and stored server-side. Passwords are hashed with PBKDF2-SHA256.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>
